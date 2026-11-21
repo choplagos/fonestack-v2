@@ -6,7 +6,7 @@ import Footer from '@/components/Footer'
 import PoweredByOtprent from '@/components/PoweredByOtprent'
 import PostHogProvider from '@/components/PostHogProvider'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
-import { BUSINESS_REGISTRATION_NUMBER, GOOGLE_BUSINESS_PROFILE_URL, SITE_URL } from '@/lib/constants'
+import { BUSINESS_REGISTRATION_NUMBER, GOOGLE_BUSINESS_PROFILE_URL, SITE_URL, SOCIAL_LINKS, WHATSAPP_LINK } from '@/lib/constants'
 
 // Dynamic metadata configuration
 export const metadata: Metadata = {
@@ -81,26 +81,29 @@ const organizationSchema = {
   description: 'Premium smartphones and expert repair services in Computer Village, Ikeja, Lagos.',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Computer Village',
+    streetAddress: 'Otigba St, Computer Village',
     addressLocality: 'Ikeja',
     addressRegion: 'Lagos',
-    postalCode: '100001',
+    postalCode: '100271',
     addressCountry: 'NG',
   },
+  // TODO: Add the exact shop number from the Google Business Profile when available.
   geo: {
     '@type': 'GeoCoordinates',
     latitude: 6.6048,
     longitude: 3.3490,
   },
   telephone: '+2349029928322',
-  email: 'info@fonestack.com',
+  email: 'info@fonestack.com.ng',
   priceRange: '₦₦₦',
   openingHours: [
     'Mo-Fr 09:00-18:00',
     'Sa 10:00-16:00',
   ],
   sameAs: [
-    'https://wa.me/2349029928322',
+    WHATSAPP_LINK,
+    SOCIAL_LINKS.instagram,
+    SOCIAL_LINKS.snapchat,
   ],
   identifier: {
     '@type': 'PropertyValue',
