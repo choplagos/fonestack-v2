@@ -112,7 +112,7 @@ export default function InvoicePage() {
         <header className="flex flex-wrap items-start justify-between gap-6 border-b border-slate-200 pb-6">
           <div>
             {settings.logo_url && (
-              <img src={settings.logo_url} alt="" className="mb-3 max-h-14 max-w-40 object-contain" />
+              <img src={settings.logo_url} alt={`${settings.business_name || 'Fonestack'} logo`} className="mb-3 max-h-14 max-w-40 object-contain" />
             )}
             <p className="text-sm font-bold tracking-[0.2em] text-amber-600">{settings.business_name || 'FONESTACK'}</p>
             {settings.invoice_tagline && <p className="mt-1 text-xs text-slate-500">{settings.invoice_tagline}</p>}

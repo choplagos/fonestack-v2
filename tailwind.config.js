@@ -17,9 +17,8 @@ module.exports = {
         wa: '#25D366'
       },
       fontFamily: {
-        display: ['Sora', 'sans-serif'],
-        sans: ['Inter', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        display: ['var(--font-sora)', 'sans-serif'],
+        sans: ['var(--font-inter)', 'sans-serif'],
       },
       backdropBlur: {
         '2xl': '40px',

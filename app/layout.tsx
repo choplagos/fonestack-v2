@@ -2,11 +2,26 @@ import { ThemeProvider } from 'next-themes'
 import './globals.css'
 import Script from 'next/script'
 import type { Metadata } from 'next'
+import { Inter, Sora } from 'next/font/google'
 import Footer from '@/components/Footer'
 import PoweredByOtprent from '@/components/PoweredByOtprent'
 import PostHogProvider from '@/components/PostHogProvider'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import { BUSINESS_REGISTRATION_NUMBER, GOOGLE_BUSINESS_PROFILE_URL, SITE_URL, SOCIAL_LINKS, WHATSAPP_LINK } from '@/lib/constants'
+
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const sora = Sora({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-sora',
+  display: 'swap',
+})
 
 // Dynamic metadata configuration
 export const metadata: Metadata = {
@@ -115,21 +130,13 @@ const organizationSchema = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-NG" suppressHydrationWarning>
+    <html lang="en-NG" suppressHydrationWarning className={`${inter.variable} ${sora.variable}`}>
       <head>
         {/* Google Site Verification */}
         <meta name="google-site-verification" content="bCa9t2i35MLBQeEsscB2atPqhE1UN0i_XRvJLoguSr4" />
 
         {/* Preconnect for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href={SITE_URL} />
-        
-        {/* Fonts */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Inter:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap"
-          rel="stylesheet"
-        />
         
         {/* Favicons */}
         <link rel="icon" href="/favicon.ico" sizes="any" />

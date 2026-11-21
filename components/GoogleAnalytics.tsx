@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
+import Script from 'next/script'
 
 declare global {
   interface Window {
@@ -40,19 +41,19 @@ export default function GoogleAnalytics() {
       window.googleAnalyticsInitialized = true
     }
 
-    if (!document.getElementById(SCRIPT_ID)) {
-      const script = document.createElement('script')
-      script.id = SCRIPT_ID
-      script.async = true
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`
-      document.head.appendChild(script)
-    }
-
     if (lastPageView.current !== pathname) {
       window.gtag('event', 'page_view', { page_path: pathname })
       lastPageView.current = pathname
     }
   }, [pathname])
 
-  return null
+  if (isExcludedRoute(pathname)) return null
+
+  return (
+    <Script
+      id={SCRIPT_ID}
+      src={`https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`}
+      strategy="lazyOnload"
+    />
+  )
 }
