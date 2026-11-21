@@ -9,11 +9,10 @@ import ProductCard from '@/components/ProductCard'
 import ComparisonDock from '@/components/ComparisonDock'
 import ComparisonModal from '@/components/ComparisonModal'
 import RepairHub from '@/components/RepairHub'
-import { supabase } from '@/lib/supabase'
 import TradeInEstimator from '@/components/TradeInEstimator'
 import BNPLSection from '@/components/BNPLSection'
 import { sortProductsForCatalogue, sortProductsForSearch } from '@/lib/productMerchandising'
-import { PRODUCT_CATEGORIES, getProductCategory, type ProductCategory } from '@/lib/productCategories'
+import { PRODUCT_CATEGORIES, type ProductCategory } from '@/lib/productCategories'
 import { SITE_URL } from '@/lib/constants'
 
 // FAQ Schema for AI Search
@@ -56,17 +55,8 @@ const faqSchema = {
   ],
 }
 
-// Product Collection Schema
-const productCollectionSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProductCollection',
-  name: 'Fonestack Device Collection',
-  description: 'Premium selection of phones, laptops, and audio products in Ikeja, Lagos.',
-  url: `${SITE_URL}/#products`,
-}
-
 const PRODUCTS_PER_PAGE = 12
-type StoreProduct = {
+export type StoreProduct = {
   id: number
   name: string
   brand: string
@@ -78,51 +68,58 @@ type StoreProduct = {
   category?: ProductCategory
 }
 
-export default function Storefront() {
-  const [products, setProducts] = useState<StoreProduct[]>([])
+export default function Storefront({
+  initialProducts,
+  initialError,
+}: {
+  initialProducts: StoreProduct[]
+  initialError?: string | null
+}) {
+  const [products, setProducts] = useState<StoreProduct[]>(initialProducts)
   const [wishlist, setWishlist] = useState<StoreProduct[]>([])
   const [compareList, setCompareList] = useState<StoreProduct[]>([])
   const [isCompareOpen, setIsCompareOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<'all' | ProductCategory>('all')
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [loading] = useState(false)
+  const [error] = useState<string | null>(initialError ?? null)
   const [displayCount, setDisplayCount] = useState(PRODUCTS_PER_PAGE)
 
-  useEffect(() => {
-    async function load() {
-      try {
-        setLoading(true)
-        const { data, error: err } = await supabase
-          .from('products')
-          .select('*')
-          .order('created_at', { ascending: false })
-        
-        if (err) {
-          console.error('Supabase error:', err)
-          setError('Failed to load products. Check your Supabase connection.')
-          return
-        }
-        
-        if (data) {
-          setProducts(data.map(product => ({
-            ...product,
-            image_url: product.image_url ?? '',
-            spec: product.spec ?? '',
-            rating: product.rating ?? undefined,
-            stock_quantity: product.stock_quantity ?? 0,
-            category: getProductCategory(undefined),
-          })))
-        }
-      } catch (err) {
-        console.error('Error loading products:', err)
-        setError('An unexpected error occurred while loading products.')
-      } finally {
-        setLoading(false)
-      }
-    }
-    load()
-  }, [])
+  const productCollectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Fonestack Device Collection',
+    description: 'Premium selection of phones, laptops, and audio products in Ikeja, Lagos.',
+    url: `${SITE_URL}/#products`,
+    numberOfItems: initialProducts.length,
+    itemListElement: initialProducts.map((product, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Product',
+        name: product.name,
+        brand: {
+          '@type': 'Brand',
+          name: product.brand,
+        },
+        description: product.spec || `${product.brand} ${product.name} available at Fonestack.`,
+        image: product.image_url ? [product.image_url] : [],
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'NGN',
+          price: product.price,
+          availability: product.stock_quantity > 0
+            ? 'https://schema.org/InStock'
+            : 'https://schema.org/OutOfStock',
+          url: `${SITE_URL}/#products`,
+          seller: {
+            '@type': 'LocalBusiness',
+            name: 'Fonestack',
+          },
+        },
+      },
+    })),
+  }
 
   const catalogueProducts = useMemo(
     () => sortProductsForCatalogue(products, PRODUCTS_PER_PAGE),
