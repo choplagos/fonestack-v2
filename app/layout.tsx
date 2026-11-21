@@ -11,11 +11,10 @@ import { BUSINESS_REGISTRATION_NUMBER, GOOGLE_BUSINESS_PROFILE_URL, SITE_URL } f
 // Dynamic metadata configuration
 export const metadata: Metadata = {
   title: {
-    default: 'Fonestack | Buy New & Fairly Used Phones & Repairs in Ikeja, Lagos',
-    template: `%s | Fonestack - Premium Phones & Repairs`,
+    default: 'Fonestack Phones & Repairs in Lagos',
+    template: `%s | Fonestack`,
   },
   description: 'Buy verified new and fairly used phones and get expert repairs at Fonestack, Computer Village, Ikeja. Transparent prices and CreditDirect BNPL.',
-  keywords: 'smartphones, phones, iPhone, Samsung, repair, BNPL, buy now pay later phones, CreditDirect, phone financing, Ikeja, Lagos, Computer Village, mobile phones, used phones, new phones, phone repair, screen repair, battery replacement',
   authors: [{ name: 'Fonestack' }],
   creator: 'Fonestack',
   publisher: 'Fonestack',
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_NG',
     url: SITE_URL,
-    title: 'Fonestack | Buy New & Fairly Used Phones & Repairs in Ikeja, Lagos',
+    title: 'Fonestack Phones & Repairs in Lagos',
     description: 'Buy verified new and fairly used phones and get expert repairs at Fonestack, Computer Village, Ikeja. Transparent prices and CreditDirect BNPL.',
     siteName: 'Fonestack',
     images: [
@@ -44,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Fonestack | Buy New & Fairly Used Phones & Repairs in Ikeja, Lagos',
+    title: 'Fonestack Phones & Repairs in Lagos',
     description: 'Buy verified new and fairly used phones and get expert repairs at Fonestack, Computer Village, Ikeja. Transparent prices and CreditDirect BNPL.',
     creator: '@fonestack',
     site: '@fonestack',
@@ -111,20 +110,6 @@ const organizationSchema = {
   image: `${SITE_URL}/og-image.png`,
 }
 
-// Website Schema
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  '@id': `${SITE_URL}/#website`,
-  url: SITE_URL,
-  name: 'Fonestack',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${SITE_URL}/?search={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
-}
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-NG" suppressHydrationWarning>
@@ -159,13 +144,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationSchema),
-          }}
-        />
-        <Script
-          id="website-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteSchema),
           }}
         />
       </head>

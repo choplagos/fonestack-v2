@@ -7,9 +7,9 @@ import { SITE_URL } from '@/lib/constants'
 const ARTICLE_URL = `${SITE_URL}/easy-buy-phone-financing-lagos`
 
 export const metadata: Metadata = {
-  title: 'Easy Buy Phone Financing in Lagos: BNPL Requirements and Down Payment',
+  title: 'Easy Buy Phone Financing in Lagos | Fonestack',
   description:
-    'Learn how Fonestack Easy Buy phone financing works in Lagos through CreditDirect, including the 40–50% down payment, qualification requirements, and WhatsApp application steps.',
+    'Learn how Fonestack Easy Buy phone financing works in Lagos through CreditDirect, including down payment ranges, eligibility requirements and the WhatsApp application process.',
   keywords: [
     'Easy Buy phones Lagos',
     'Easy Buy phone financing Nigeria',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: ARTICLE_URL },
   openGraph: {
-    title: 'Easy Buy Phone Financing in Lagos: BNPL Requirements and Down Payment',
+    title: 'Easy Buy Phone Financing in Lagos | Fonestack',
     description:
       'A practical guide to Fonestack Easy Buy phone financing through CreditDirect, including eligibility requirements and the typical 40–50% upfront payment.',
     url: ARTICLE_URL,

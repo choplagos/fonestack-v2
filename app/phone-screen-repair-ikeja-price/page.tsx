@@ -4,12 +4,12 @@ import { buildFaqSchema } from "@/lib/faqSchema";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Phone Screen Repair Price in Ikeja: What It Actually Costs (And Why the Cheapest Quote Isn't Always Best)",
-  description: "Real-world screen repair prices in Ikeja for 2026, signs of bad aftermarket screens, and how Fonestack handles OEM-grade replacements and warranty.",
+  title: "Phone Screen Repair in Ikeja | Fonestack",
+  description: "Compare real phone screen repair prices in Ikeja for 2026, identify poor aftermarket screens and learn what Fonestack checks before warranty-backed replacement work.",
   alternates: { canonical: `${SITE_URL}/phone-screen-repair-ikeja-price` },
   openGraph: {
-    title: "Phone Screen Repair Price in Ikeja: What It Actually Costs (And Why the Cheapest Quote Isn't Always Best)",
-    description: "Real-world screen repair prices in Ikeja for 2026, signs of bad aftermarket screens, and how Fonestack handles OEM-grade replacements and warranty.",
+    title: "Phone Screen Repair in Ikeja | Fonestack",
+    description: "Compare real phone screen repair prices in Ikeja for 2026, identify poor aftermarket screens and learn what Fonestack checks before warranty-backed replacement work.",
     url: `${SITE_URL}/phone-screen-repair-ikeja-price`,
     type: "article",
   },

@@ -4,12 +4,12 @@ import { buildFaqSchema } from "@/lib/faqSchema";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Best Budget Smartphones for Students in Nigeria (2026): Good Enough for School, Not Painful for Your Pocket",
-  description: "Student-friendly budget smartphone guide for Nigeria in 2026 — specs, price ranges, and what to avoid so your phone lasts a semester.",
+  title: "Budget Smartphones for Students in Nigeria | Fonestack",
+  description: "Compare student-friendly budget smartphones in Nigeria for 2026, including useful specs, realistic price ranges, battery needs and buying checks for long-lasting school use.",
   alternates: { canonical: `${SITE_URL}/budget-smartphone-students-nigeria` },
   openGraph: {
-    title: "Best Budget Smartphones for Students in Nigeria (2026): Good Enough for School, Not Painful for Your Pocket",
-    description: "Student-friendly budget smartphone guide for Nigeria in 2026 — specs, price ranges, and what to avoid so your phone lasts a semester.",
+    title: "Budget Smartphones for Students in Nigeria | Fonestack",
+    description: "Compare student-friendly budget smartphones in Nigeria for 2026, including useful specs, realistic price ranges, battery needs and buying checks for long-lasting school use.",
     url: `${SITE_URL}/budget-smartphone-students-nigeria`,
     type: "article",
   },

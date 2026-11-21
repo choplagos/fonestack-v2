@@ -4,12 +4,12 @@ import { buildFaqSchema } from "@/lib/faqSchema";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Fairly Used iPhone Price in Computer Village: The Real 2026 Price List (No Wahala)",
-  description: "Fairly used iPhone prices in Computer Village for 2026 — honest ranges, tips to avoid swapped parts, and where Fonestack stands for tested, warranted units.",
+  title: "Fairly Used iPhone Prices in Lagos | Fonestack",
+  description: "Check fairly used iPhone prices in Computer Village and Lagos for 2026, with condition ranges, battery and swapped-parts checks and warranty-backed buying guidance.",
   alternates: { canonical: `${SITE_URL}/fairly-used-iphone-price-computer-village` },
   openGraph: {
-    title: "Fairly Used iPhone Price in Computer Village: The Real 2026 Price List (No Wahala)",
-    description: "Fairly used iPhone prices in Computer Village for 2026 — honest ranges, tips to avoid swapped parts, and where Fonestack stands for tested, warranted units.",
+    title: "Fairly Used iPhone Prices in Lagos | Fonestack",
+    description: "Check fairly used iPhone prices in Computer Village and Lagos for 2026, with condition ranges, battery and swapped-parts checks and warranty-backed buying guidance.",
     url: `${SITE_URL}/fairly-used-iphone-price-computer-village`,
     type: "article",
   },

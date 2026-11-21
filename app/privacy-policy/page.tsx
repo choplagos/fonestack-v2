@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'How Fonestack handles information, cookies, and third-party services when you use our website.',
+  description: 'Learn how Fonestack handles personal information, cookies and third-party services when you browse, enquire or use features on our website and WhatsApp links.',
   alternates: { canonical: `${SITE_URL}/privacy-policy` },
   openGraph: {
     type: 'website',

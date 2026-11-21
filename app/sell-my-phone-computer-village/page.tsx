@@ -4,12 +4,12 @@ import { buildFaqSchema } from "@/lib/faqSchema";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Sell My Phone in Computer Village: How to Get Paid Fair and Fast (Without the Runaround)",
-  description: "Sell your phone in Computer Village with confidence — realistic resale values, negotiation tips, and how to avoid being lowballed.",
+  title: "Sell Your Phone in Computer Village | Fonestack",
+  description: "Sell your phone in Computer Village with confidence using realistic resale ranges, simple preparation steps, inspection guidance and safe payment practices before handover.",
   alternates: { canonical: `${SITE_URL}/sell-my-phone-computer-village` },
   openGraph: {
-    title: "Sell My Phone in Computer Village: How to Get Paid Fair and Fast (Without the Runaround)",
-    description: "Sell your phone in Computer Village with confidence — realistic resale values, negotiation tips, and how to avoid being lowballed.",
+    title: "Sell Your Phone in Computer Village | Fonestack",
+    description: "Sell your phone in Computer Village with confidence using realistic resale ranges, simple preparation steps, inspection guidance and safe payment practices before handover.",
     url: `${SITE_URL}/sell-my-phone-computer-village`,
     type: "article",
   },

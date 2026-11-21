@@ -4,12 +4,12 @@ import { GOOGLE_BUSINESS_PROFILE_URL, SITE_URL, WHATSAPP_LINK, WHATSAPP_NUMBER }
 
 export const metadata: Metadata = {
   title: 'Contact Fonestack',
-  description: 'Contact Fonestack in Computer Village, Ikeja, Lagos by WhatsApp, phone, or email.',
+  description: 'Contact Fonestack in Computer Village, Ikeja, Lagos by WhatsApp, phone or email for product availability, repairs, trade-ins and verified purchase support.',
   alternates: { canonical: `${SITE_URL}/contact` },
   openGraph: {
     type: 'website',
     title: 'Contact Fonestack',
-    description: 'Contact Fonestack in Computer Village, Ikeja, Lagos by WhatsApp, phone, or email.',
+    description: 'Contact Fonestack in Computer Village, Ikeja, Lagos by WhatsApp, phone or email for product availability, repairs, trade-ins and verified purchase support.',
     url: `${SITE_URL}/contact`,
     siteName: 'Fonestack',
     images: [{ url: '/og-image.png', alt: 'Fonestack' }],
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Contact Fonestack',
-    description: 'Contact Fonestack in Computer Village, Ikeja, Lagos by WhatsApp, phone, or email.',
+    description: 'Contact Fonestack in Computer Village, Ikeja, Lagos by WhatsApp, phone or email for product availability, repairs, trade-ins and verified purchase support.',
     creator: '@fonestack',
     site: '@fonestack',
     images: ['/og-image.png'],

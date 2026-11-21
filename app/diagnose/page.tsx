@@ -89,14 +89,6 @@ export default function DiagnosticPage() {
 
   useEffect(() => {
     try {
-      if (typeof document !== 'undefined') {
-        document.title = 'Free Phone Diagnostic Test | Fonestack'
-      }
-    } catch (error) {
-      console.error('Unable to set diagnostic page title:', error)
-    }
-
-    try {
       if (typeof window !== 'undefined') {
         setPointerSupported(typeof window.PointerEvent !== 'undefined')
       }
@@ -561,7 +553,7 @@ export default function DiagnosticPage() {
 
             {currentTest.id === 'screen' && (
               <>
-                <h1 className="text-2xl font-bold">Check your screen</h1>
+                <h2 className="text-2xl font-bold">Check your screen</h2>
                 <p className="mt-2 leading-6 text-gray-300">
                   Look for dead pixels or discoloured spots. Tap the color to move through red, green, blue, white and black.
                 </p>
@@ -605,7 +597,7 @@ export default function DiagnosticPage() {
 
             {currentTest.id === 'touch' && (
               <>
-                <h1 className="text-2xl font-bold">Check your touchscreen</h1>
+                <h2 className="text-2xl font-bold">Check your touchscreen</h2>
                 <p className="mt-2 leading-6 text-gray-300">Tap or swipe across every square until the whole grid turns green.</p>
                 {pointerSupported === false ? (
                   <UnsupportedMessage onContinue={() => markUnsupported('touch')} />
@@ -667,7 +659,7 @@ export default function DiagnosticPage() {
 
             {currentTest.id === 'speaker' && (
               <>
-                <h1 className="text-2xl font-bold">Check your speaker</h1>
+                <h2 className="text-2xl font-bold">Check your speaker</h2>
                 <p className="mt-2 leading-6 text-gray-300">Play each tone and listen for clear sound from the left, right and both sides.</p>
                 <div className="mt-5 grid grid-cols-3 gap-2">
                   {(['left', 'right', 'both'] as const).map((channel) => (
@@ -691,7 +683,7 @@ export default function DiagnosticPage() {
 
             {currentTest.id === 'microphone' && (
               <>
-                <h1 className="text-2xl font-bold">Check your microphone</h1>
+                <h2 className="text-2xl font-bold">Check your microphone</h2>
                 <p className="mt-2 leading-6 text-gray-300">Allow microphone access, then speak and watch the live level meter.</p>
                 <button type="button" className={`${SECONDARY_BUTTON_CLASS} mt-5 w-full`} onClick={startMicrophone}>
                   Start microphone
@@ -710,7 +702,7 @@ export default function DiagnosticPage() {
 
             {currentTest.id === 'camera' && (
               <>
-                <h1 className="text-2xl font-bold">Check your cameras</h1>
+                <h2 className="text-2xl font-bold">Check your cameras</h2>
                 <p className="mt-2 leading-6 text-gray-300">Preview the front and back camera. Allow camera access when prompted.</p>
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   <button type="button" className={SECONDARY_BUTTON_CLASS} onClick={() => startCamera('user')}>Front camera</button>
@@ -734,7 +726,7 @@ export default function DiagnosticPage() {
 
             {currentTest.id === 'sensors' && (
               <>
-                <h1 className="text-2xl font-bold">Check motion sensors</h1>
+                <h2 className="text-2xl font-bold">Check motion sensors</h2>
                 <p className="mt-2 leading-6 text-gray-300">Move and tilt your phone to see live accelerometer and gyroscope values.</p>
                 <button type="button" className={`${SECONDARY_BUTTON_CLASS} mt-5 w-full`} onClick={startSensors}>
                   Enable motion sensors
@@ -759,7 +751,7 @@ export default function DiagnosticPage() {
 
             {currentTest.id === 'vibration' && (
               <>
-                <h1 className="text-2xl font-bold">Check vibration</h1>
+                <h2 className="text-2xl font-bold">Check vibration</h2>
                 <p className="mt-2 leading-6 text-gray-300">Tap the button and check whether your phone vibrates.</p>
                 <button type="button" className={`${SECONDARY_BUTTON_CLASS} mt-5 w-full`} onClick={vibrate}>
                   Vibrate phone
@@ -782,7 +774,7 @@ export default function DiagnosticPage() {
 
         {step >= TESTS.length && (
           <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 sm:p-8">
-            <h1 className="text-3xl font-bold">Your diagnostic results</h1>
+            <h2 className="text-3xl font-bold">Your diagnostic results</h2>
             <div className="mt-5 overflow-x-auto rounded-xl border border-white/10">
               <table className="w-full border-collapse text-left text-sm">
                 <thead className="bg-white/5 text-gray-300">

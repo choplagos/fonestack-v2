@@ -4,12 +4,12 @@ import { buildFaqSchema } from "@/lib/faqSchema";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Buy Android Phone in Ikeja Cheap — Without Landing a Fake or 'Half-Dead' Unit",
-  description: "Find honest cheap Android phones in Ikeja for 2026. Price ranges, on-spot checks, and Fonestack's warranty-backed listings to avoid 'cheap today, expensive tomorrow'.",
+  title: "Cheap Android Phones in Ikeja | Fonestack",
+  description: "Find cheap Android phones in Ikeja with realistic 2026 price ranges, on-the-spot inspection checks and guidance for avoiding fake, swapped or poor-condition devices.",
   alternates: { canonical: `${SITE_URL}/buy-android-phone-ikeja-cheap` },
   openGraph: {
-    title: "Buy Android Phone in Ikeja Cheap — Without Landing a Fake or 'Half-Dead' Unit",
-    description: "Find honest cheap Android phones in Ikeja for 2026. Price ranges, on-spot checks, and Fonestack's warranty-backed listings to avoid 'cheap today, expensive tomorrow'.",
+    title: "Cheap Android Phones in Ikeja | Fonestack",
+    description: "Find cheap Android phones in Ikeja with realistic 2026 price ranges, on-the-spot inspection checks and guidance for avoiding fake, swapped or poor-condition devices.",
     url: `${SITE_URL}/buy-android-phone-ikeja-cheap`,
     type: "article",
   },

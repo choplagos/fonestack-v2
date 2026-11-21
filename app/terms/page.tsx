@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
-  description: 'Terms for using the Fonestack website, product listings, repair enquiries, and trade-in estimates.',
+  description: 'Review the terms for using Fonestack product listings, repair enquiries, trade-in estimates and customer support services through our website and WhatsApp channels.',
   alternates: { canonical: `${SITE_URL}/terms` },
   openGraph: {
     type: 'website',

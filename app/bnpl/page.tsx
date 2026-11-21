@@ -8,7 +8,7 @@ const BNPL_URL = `${SITE_URL}/bnpl`
 export const metadata: Metadata = {
   title: 'Buy Now, Pay Later Phones in Lagos | CreditDirect BNPL',
   description:
-    'Get a phone through Fonestack Buy Now, Pay Later in Lagos with CreditDirect. Learn about the 40–50% down payment, requirements, and how to get started.',
+    'Get a phone through Fonestack Buy Now, Pay Later in Lagos with CreditDirect. Learn about down payment ranges, eligibility requirements and the enquiry process.',
   keywords: [
     'buy now pay later phones Lagos',
     'BNPL phones Nigeria',

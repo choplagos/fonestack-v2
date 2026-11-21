@@ -7,7 +7,7 @@ import { createSeoMetadata } from '@/lib/seoMetadata'
 export const metadata: Metadata = createSeoMetadata({
   title: 'Phone Guides for Lagos | Fonestack',
   description:
-    'Practical phone buying, repair and trade-in guides from Fonestack in Ikeja, Lagos. Compare checks, learn what to confirm and contact the shop.',
+    'Read practical phone buying, repair and trade-in guides from Fonestack in Ikeja, Lagos. Compare devices, learn safe checks and contact the shop for current availability.',
   path: '/blog',
 })
 

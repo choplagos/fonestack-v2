@@ -4,12 +4,12 @@ import { buildFaqSchema } from "@/lib/faqSchema";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "iPhone Battery Replacement in Ikeja: Prices, Warning Signs, and How to Avoid a Fake Battery",
-  description: "iPhone battery replacement prices in Ikeja for 2026, signs you need replacement, and how to avoid low-quality batteries or bad installs.",
+  title: "iPhone Battery Replacement in Ikeja | Fonestack",
+  description: "Check iPhone battery replacement prices in Ikeja for 2026, warning signs that require service and practical checks for avoiding poor-quality batteries and bad installation.",
   alternates: { canonical: `${SITE_URL}/iphone-battery-replacement-ikeja` },
   openGraph: {
-    title: "iPhone Battery Replacement in Ikeja: Prices, Warning Signs, and How to Avoid a Fake Battery",
-    description: "iPhone battery replacement prices in Ikeja for 2026, signs you need replacement, and how to avoid low-quality batteries or bad installs.",
+    title: "iPhone Battery Replacement in Ikeja | Fonestack",
+    description: "Check iPhone battery replacement prices in Ikeja for 2026, warning signs that require service and practical checks for avoiding poor-quality batteries and bad installation.",
     url: `${SITE_URL}/iphone-battery-replacement-ikeja`,
     type: "article",
   },

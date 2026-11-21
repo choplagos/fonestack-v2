@@ -135,7 +135,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'phone-screen-repair-ikeja-questions',
     title: 'Questions to Ask Before Phone Screen Repair in Ikeja',
     description:
-      'Compare phone screen repair options in Ikeja: clarify the part, quote, testing, data precautions and written terms before approving work.',
+      'Compare phone screen repair options in Ikeja: clarify the part, quote, testing, data precautions and written terms before approving work or paying.',
     publishedAt: '2026-10-26',
     relatedPages: [
       { href: '/phone-screen-repair-ikeja-price', label: 'Phone screen repair information for Ikeja' },
@@ -198,7 +198,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: 'trade-in-vs-sell-phone-lagos',
     title: 'Sell or Trade In Your Phone in Lagos? Compare Both',
     description:
-      'Compare a direct phone sale with a trade-in in Lagos, including offer terms, device condition, payment, data removal and the questions to ask first.',
+      'Compare a direct phone sale with a trade-in in Lagos, including offer terms, device condition, payment, data removal and the questions to ask first before deciding.',
     publishedAt: '2026-10-26',
     relatedPages: [
       { href: '/trade-in-old-phone-lagos', label: 'Phone trade-in information for Lagos' },

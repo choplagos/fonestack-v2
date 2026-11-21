@@ -4,12 +4,12 @@ import { buildFaqSchema } from "@/lib/faqSchema";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Trade In Your Old Phone in Lagos: How to Actually Get a Fair Value (Not 'Mumu' Price)",
-  description: "How to trade in your old phone in Lagos for fair credit — what affects value, realistic ranges, and tips to avoid lowball offers.",
+  title: "Trade in Old Phones in Lagos | Fonestack",
+  description: "Trade in your old phone in Lagos for fair purchase credit, with clear information on model, storage, battery and condition factors plus ways to avoid lowball offers.",
   alternates: { canonical: `${SITE_URL}/trade-in-old-phone-lagos` },
   openGraph: {
-    title: "Trade In Your Old Phone in Lagos: How to Actually Get a Fair Value (Not 'Mumu' Price)",
-    description: "How to trade in your old phone in Lagos for fair credit — what affects value, realistic ranges, and tips to avoid lowball offers.",
+    title: "Trade in Old Phones in Lagos | Fonestack",
+    description: "Trade in your old phone in Lagos for fair purchase credit, with clear information on model, storage, battery and condition factors plus ways to avoid lowball offers.",
     url: `${SITE_URL}/trade-in-old-phone-lagos`,
     type: "article",
   },
