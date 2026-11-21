@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
 import { BLOG_POSTS } from "@/lib/blogPosts";
+import { supabase } from "@/lib/supabase";
+import { getProductSlug } from "@/lib/productSlug";
 
 const pages = [
   { path: '/', lastModified: new Date('2026-10-22') },
@@ -21,7 +23,7 @@ const pages = [
   { path: '/terms', lastModified: new Date('2026-10-22') },
 ]
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pageEntries: MetadataRoute.Sitemap = pages.map((page) => ({
       url: new URL(page.path, SITE_URL).toString(),
       lastModified: page.lastModified,
@@ -32,5 +34,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(post.updatedAt ?? post.publishedAt),
   }))
 
-  return [...pageEntries, ...articleEntries]
+  let productEntries: MetadataRoute.Sitemap = []
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    const { data, error } = await supabase
+      .from('products')
+      .select('id, name, created_at')
+      .order('created_at', { ascending: false })
+
+    if (!error) {
+      productEntries = (data ?? []).map((product) => ({
+        url: new URL(`/phones/${getProductSlug(product)}`, SITE_URL).toString(),
+        lastModified: product.created_at ? new Date(product.created_at) : new Date(),
+      }))
+    }
+  }
+
+  return [...pageEntries, ...articleEntries, ...productEntries]
 }

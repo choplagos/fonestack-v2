@@ -4,7 +4,9 @@ import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Bookmark, MessageCircle, Scale } from 'lucide-react'
 import Script from 'next/script'
+import Link from 'next/link'
 import { SITE_URL } from '@/lib/constants'
+import { getProductSlug } from '@/lib/productSlug'
 
 interface Product {
   id: number;
@@ -58,7 +60,7 @@ export default function ProductCard({
         '@type': 'LocalBusiness',
         name: 'Fonestack',
       },
-      url: `${SITE_URL}/#products`,
+      url: `${SITE_URL}/phones/${getProductSlug(product)}`,
     },
     image: product.image_url ? [product.image_url] : [],
   };
@@ -126,15 +128,17 @@ export default function ProductCard({
             </div>
           )}
           {product.image_url ? (
-            <Image
-              src={product.image_url} 
-              fill
-              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
-              alt={`${product.brand} ${product.name} ${categoryLabel} at Fonestack, Computer Village, Ikeja, Lagos`}
-              className="p-4 object-contain group-hover:scale-110 transition-transform duration-500"
-              loading="lazy"
-              itemProp="image"
-            />
+            <Link href={`/phones/${getProductSlug(product)}`} aria-label={`View ${product.brand} ${product.name} details`} className="absolute inset-0">
+              <Image
+                src={product.image_url} 
+                fill
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+                alt={`${product.brand} ${product.name} ${categoryLabel} at Fonestack, Computer Village, Ikeja, Lagos`}
+                className="p-4 object-contain group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+                itemProp="image"
+              />
+            </Link>
           ) : (
             <div
               className="text-6xl"
@@ -152,7 +156,9 @@ export default function ProductCard({
             {product.brand}
           </span>
           <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-premiumYellow transition-colors line-clamp-1" itemProp="name">
-            {product.name}
+            <Link href={`/phones/${getProductSlug(product)}`} className="hover:text-premiumYellow">
+              {product.name}
+            </Link>
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 h-8" itemProp="description">
             {product.spec || 'Contact for full specifications.'}
