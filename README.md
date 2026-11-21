@@ -105,17 +105,9 @@ it as a PDF, then open **WhatsApp message** and attach the downloaded PDF before
 sending the prefilled thank-you message. WhatsApp does not allow a `wa.me` link
 to attach files automatically.
 
-## 🌐 Custom domain and AdSense
+## 🌐 Custom domain
 
 The canonical site URL is `https://fonestack.com.ng`; the app redirects `www.fonestack.com.ng` to the apex domain. Set the apex domain as the primary domain in Vercel and configure both domain DNS records to avoid a host redirect loop.
-
-The AdSense script, account metadata, and `public/ads.txt` use the same publisher ID. Replace the `XXXXXXXXXXXXXXXX` placeholder in those files with the publisher ID from your AdSense account before deploying. The placeholder shown below is not a valid publisher ID:
-
-```text
-ca-pub-XXXXXXXXXXXXXXXX
-```
-
-Technical setup and policy pages do not guarantee AdSense approval; Google also reviews site content and policy compliance.
 
 ## 📊 SEO Audit Checklist
 

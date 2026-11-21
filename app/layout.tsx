@@ -19,9 +19,6 @@ export const metadata: Metadata = {
   authors: [{ name: 'Fonestack' }],
   creator: 'Fonestack',
   publisher: 'Fonestack',
-  other: {
-    'google-adsense-account': 'ca-pub-XXXXXXXXXXXXXXXX',
-  },
   formatDetection: {
     telephone: true,
     date: true,
@@ -135,12 +132,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Google Site Verification */}
         <meta name="google-site-verification" content="bCa9t2i35MLBQeEsscB2atPqhE1UN0i_XRvJLoguSr4" />
 
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-          crossOrigin="anonymous"
-        />
-        
         {/* Preconnect for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
