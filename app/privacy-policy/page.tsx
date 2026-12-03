@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
       <article className="mx-auto max-w-3xl space-y-8 text-gray-300">
         <header>
           <h1 className="text-3xl font-bold text-lime-400 md:text-4xl">Privacy Policy</h1>
-          <p className="mt-3">Last updated: October 27, 2026</p>
+          <p className="mt-3">Last updated: December 3, 2026</p>
         </header>
 
         <section>
@@ -64,12 +64,10 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-xl font-semibold text-white">Cookies, local storage, and advertising</h2>
           <p className="mt-3 leading-7">
-            The site uses browser storage to remember display preferences such as your selected theme. Google
-            Analytics 4 may use first-party cookies or similar technologies to measure visits and page activity on
-            public-facing pages. If Google AdSense is enabled for this site, Google and its partners may also use
-            cookies or similar technologies to provide, measure, and personalize advertising, subject to your settings
-            and applicable Google policies. You can manage cookies through your browser and review Google’s privacy
-            information.
+            Required browser storage supports site functions, remembers your selected theme, and saves your consent
+            choice. Optional analytics are off unless you allow them in the consent prompt. If allowed, Google
+            Analytics 4 and PostHog may use cookies, browser storage, and similar technologies to measure visits and
+            site activity. Advertising cookies are not part of the current consent options.
           </p>
         </section>
 
@@ -81,19 +79,20 @@ export default function PrivacyPolicyPage() {
             under their own terms and privacy notices. Links to third-party sites are not controlled by Fonestack.
           </p>
           <p className="mt-3 leading-7">
-            We use Google Analytics 4 for page-view analytics on public-facing pages and PostHog for website analytics
-            and session recordings. Input values are masked, text marked as sensitive is masked, and the repair and
-            trade-in forms are excluded from recordings. Analytics events do not include submitted names, phone
-            numbers, email addresses, or IMEIs.
+            If you allow analytics, we use Google Analytics 4 for page views and PostHog for website analytics and
+            session recordings on public-facing pages. Input values are masked, text marked as sensitive is masked,
+            and the repair and trade-in forms are excluded from recordings. Analytics events do not include submitted
+            names, phone numbers, email addresses, or IMEIs. Both tools are excluded from admin and invoice pages.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-semibold text-white">Your choices and contact</h2>
           <p className="mt-3 leading-7">
-            You can choose not to submit an enquiry and can manage browser storage and advertising preferences using
-            the controls offered by your browser or the relevant provider. To ask about, correct, or request deletion
-            of personal information you submitted to Fonestack, contact us at{' '}
+            You can reject optional analytics when prompted or change or withdraw your choice at any time using
+            Cookie settings in the footer. Required storage remains active. You can also manage browser storage
+            through your browser settings. To ask about, correct, or request deletion of personal information you
+            submitted to Fonestack, contact us at{' '}
             <a className="text-lime-400 underline" href="mailto:info@fonestack.com">info@fonestack.com</a>.
             We may need to verify your request and retain information where the law requires it.
           </p>

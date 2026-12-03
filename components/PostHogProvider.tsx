@@ -1,14 +1,20 @@
 'use client'
 
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
-import { track } from '@/lib/analytics'
+import { setAnalyticsConsent, track } from '@/lib/analytics'
+import { useConsent } from '@/components/ConsentProvider'
+import { isAnalyticsExcludedRoute } from '@/lib/consent'
 
 export default function PostHogProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname()
+  const { analyticsAllowed } = useConsent()
+  const lastPageView = useRef<string | null>(null)
 
   useEffect(() => {
-    if (pathname === '/admin' || pathname.startsWith('/admin/') || pathname === '/invoice' || pathname.startsWith('/invoice/')) {
+    if (!analyticsAllowed || isAnalyticsExcludedRoute(pathname ?? '')) {
+      setAnalyticsConsent(false)
+      lastPageView.current = null
       return
     }
 
@@ -25,7 +31,7 @@ export default function PostHogProvider({ children }: { children: ReactNode }) {
         posthog.init(key, {
           api_host: '/ingest',
           ui_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? 'https://us.posthog.com',
-          capture_pageview: 'history_change',
+          capture_pageview: false,
           person_profiles: 'identified_only',
           autocapture: false,
           disable_session_recording: false,
@@ -35,6 +41,13 @@ export default function PostHogProvider({ children }: { children: ReactNode }) {
             blockSelector: '[data-ph-no-capture]',
           },
         })
+      }
+
+      setAnalyticsConsent(true)
+
+      if (lastPageView.current !== pathname) {
+        posthog.capture('$pageview', { $current_url: window.location.href })
+        lastPageView.current = pathname
       }
 
       handleClick = (event: MouseEvent) => {
@@ -67,7 +80,7 @@ export default function PostHogProvider({ children }: { children: ReactNode }) {
       cancelled = true
       if (handleClick) document.removeEventListener('click', handleClick, true)
     }
-  }, [pathname])
+  }, [analyticsAllowed, pathname])
 
   return children
 }

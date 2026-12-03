@@ -24,7 +24,7 @@ function isSafeDeviceLabel(value: string) {
 }
 
 export function track(event: AnalyticsEvent, properties: AnalyticsProperties = {}) {
-  if (typeof window === 'undefined' || !posthog.__loaded) return
+  if (typeof window === 'undefined' || !posthog.__loaded || posthog.has_opted_out_capturing()) return
 
   const safeProperties: AnalyticsProperties = {}
   if (typeof properties.page === 'string') safeProperties.page = properties.page
@@ -48,6 +48,15 @@ export function track(event: AnalyticsEvent, properties: AnalyticsProperties = {
   }
 
   posthog.capture(event, safeProperties)
+}
+
+export function setAnalyticsConsent(allowed: boolean) {
+  if (!posthog.__loaded) return
+  if (allowed) {
+    posthog.opt_in_capturing()
+  } else {
+    posthog.opt_out_capturing()
+  }
 }
 
 export function currentPage() {

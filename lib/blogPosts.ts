@@ -14,6 +14,66 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'choose-phone-repair-shop-ikeja',
+    title: 'How to Choose a Phone Repair Shop in Ikeja: Checks Before You Book',
+    description:
+      'Looking for a phone repair shop in Ikeja? Compare diagnosis, parts, written quotes, data safety and repair terms before you approve a repair in Lagos.',
+    publishedAt: '2026-12-03',
+    relatedPages: [
+      { href: '/phone-screen-repair-ikeja-price', label: 'Phone screen repair information for Ikeja' },
+      { href: '/iphone-battery-replacement-ikeja', label: 'iPhone battery replacement information' },
+      { href: '/contact', label: 'Contact Fonestack about a repair' },
+    ],
+    relatedPosts: [
+      { slug: 'phone-screen-repair-ikeja-questions', title: 'Questions to Ask Before Phone Screen Repair in Ikeja' },
+    ],
+    sections: [
+      {
+        heading: 'Start with the exact problem and model',
+        paragraphs: [
+          'Before choosing a phone repair shop in Ikeja, note the phone model and describe what you can observe: when the problem began, what still works, and whether the device was dropped, exposed to liquid or repaired before. Clear details help a technician plan an inspection, but a message or phone call is not a confirmed diagnosis.',
+          'Avoid trying repeated fixes that could make the problem worse, especially if the phone is unusually hot, swollen, wet or has a damaged battery. Ask the repairer what to do before bringing in a device with a safety concern. Keep accessories and removable SIM or memory cards that are not needed for diagnosis.',
+        ],
+      },
+      {
+        heading: 'Ask how diagnosis and approval work',
+        paragraphs: [
+          'A useful repair conversation explains what checks are needed and which findings would confirm the suspected fault. Ask whether an initial quote is an estimate or a final price after inspection, whether diagnosis has a charge, and how the shop will contact you if it finds another issue. Do not authorize additional work until you understand the new scope and cost.',
+          'Ask the technician to explain the expected repair in plain language, including what it may not fix. One symptom can have more than one cause, and a repair may reveal damage that was not visible from outside. A careful explanation is more useful than a promise that every device can be fixed or returned within a set time before it has been checked.',
+        ],
+      },
+      {
+        heading: 'Compare the part, written quote and terms',
+        paragraphs: [
+          'For a replacement part, ask what type or grade is being offered, whether it is new or refurbished, and whether any device feature may behave differently afterward. Part descriptions can vary between shops, so compare explanations for the same phone model rather than relying only on a label such as “original” or on the lowest headline price.',
+          'Request the total cost and work description in writing. Check whether labour, diagnosis, parts and any possible extra work are included, and ask what would cause the amount to change. Before leaving the device, get a job record showing the model, visible condition, accessories, agreed work and a way to contact the shop.',
+          'Ask whether the repair has written warranty terms, how long they apply, what they cover and what conditions are excluded. Terms for a replacement part may differ from terms for labour or unrelated faults. Keep the receipt and do not assume a verbal promise covers every later problem.',
+        ],
+      },
+      {
+        heading: 'Protect your data and accounts',
+        paragraphs: [
+          'Back up important data before service if the phone still works. Ask whether the technician needs the device unlocked and what tests require it; unlock it yourself when possible. A repair shop should not need your banking password, account password, card PIN or one-time verification code. Remove a SIM or memory card if it is not required for the work.',
+          'If a repairer says the device must be erased, ask why and confirm you have a usable backup before agreeing. Do not share account credentials to bypass an activation or device lock. Write down any personal accessories you leave with the phone and check them at collection.',
+        ],
+      },
+      {
+        heading: 'Test the phone before you leave',
+        paragraphs: [
+          'When collecting the device, check the feature related to the repair and other functions that may have been affected, such as charging, touch response, cameras, speakers or buttons. Ask the technician to demonstrate any test you cannot perform yourself. If a symptom remains, describe it clearly and ask what the next step is under the written repair terms.',
+          'Prices, part availability, diagnosis and turnaround depend on the exact model and fault, so confirm current details before travelling to a repair shop in Ikeja. Fonestack can discuss repair questions and current service information through its contact page; screen and battery guides explain what to ask before approving those specific jobs.',
+        ],
+      },
+      {
+        heading: 'Choose a repair shop you can understand and contact',
+        paragraphs: [
+          'A dependable repair decision is based on clear answers, a chance to approve changes, written terms and a way to follow up—not just a low quote or a claim that every repair is guaranteed. Compare the same details between shops and take time to decide if the diagnosis, part or cost is unclear.',
+          'For local service information, see Fonestack’s guides to phone screen repair in Ikeja and iPhone battery replacement, or contact the shop with your phone model and symptoms. Ask about availability and the assessment process before bringing in your device; no guide can confirm the fault or final repair price without checking the phone.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'how-to-check-a-used-phone-before-buying-nigeria',
     title: 'How to Check a Used Phone Before Buying in Nigeria',
     description:

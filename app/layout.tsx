@@ -7,6 +7,7 @@ import Footer from '@/components/Footer'
 import PoweredByOtprent from '@/components/PoweredByOtprent'
 import PostHogProvider from '@/components/PostHogProvider'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
+import ConsentProvider from '@/components/ConsentProvider'
 import { BUSINESS_REGISTRATION_NUMBER, GOOGLE_BUSINESS_PROFILE_URL, SITE_URL, SOCIAL_LINKS, WHATSAPP_LINK } from '@/lib/constants'
 
 const inter = Inter({
@@ -159,12 +160,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans antialiased">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          <PostHogProvider>
-            <GoogleAnalytics />
-            {children}
-            <Footer />
-            <PoweredByOtprent />
-          </PostHogProvider>
+          <ConsentProvider>
+            <PostHogProvider>
+              <GoogleAnalytics />
+              {children}
+              <Footer />
+              <PoweredByOtprent />
+            </PostHogProvider>
+          </ConsentProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -1,5 +1,6 @@
 import { MapPin } from 'lucide-react'
 import Link from 'next/link'
+import ConsentPreferencesButton from '@/components/ConsentPreferencesButton'
 import { BUSINESS_REGISTRATION_NUMBER, GOOGLE_BUSINESS_PROFILE_URL, SOCIAL_LINKS, SITE_URL } from '@/lib/constants'
 
 export default function Footer() {
@@ -15,6 +16,7 @@ export default function Footer() {
         <nav aria-label="Company information" className="flex flex-wrap items-center justify-center gap-4 text-sm text-slate-300">
           <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
           <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy</Link>
+          <ConsentPreferencesButton />
           <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
           <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           <Link href="/diagnose" className="hover:text-white transition-colors">Free Phone Check</Link>
