@@ -1,3 +1,27 @@
+ALTER TABLE public.stock_movements
+  ADD COLUMN IF NOT EXISTS change_qty integer,
+  ADD COLUMN IF NOT EXISTS qty_before integer,
+  ADD COLUMN IF NOT EXISTS qty_after integer,
+  ADD COLUMN IF NOT EXISTS invoice_id uuid,
+  ADD COLUMN IF NOT EXISTS note text;
+
+UPDATE public.stock_movements
+SET qty_before = coalesce(qty_before, old_qty, new_qty, 0),
+    qty_after = coalesce(qty_after, new_qty, old_qty, 0),
+    change_qty = coalesce(
+      change_qty,
+      delta,
+      coalesce(new_qty, qty_after, 0) - coalesce(old_qty, qty_before, 0),
+      0
+    )
+WHERE qty_before IS NULL
+   OR qty_after IS NULL
+   OR change_qty IS NULL;
+
+ALTER TABLE public.stock_movements
+  ALTER COLUMN qty_before SET NOT NULL,
+  ALTER COLUMN qty_after SET NOT NULL;
+
 CREATE OR REPLACE FUNCTION public.receive_purchase(p_purchase_id bigint)
 RETURNS void
 LANGUAGE plpgsql

@@ -211,24 +211,30 @@ export type Database = {
         {
           id: number
           product_id: number | null
-          qty_before: number | null
-          qty_after: number | null
+          change_qty: number
+          qty_before: number
+          qty_after: number
+          invoice_id: string | null
+          note: string | null
           old_qty: number | null
           new_qty: number | null
           delta: number | null
-          reason: string | null
+          reason: string
           actor_email: string | null
           created_at: string
         },
         {
           id?: number
           product_id?: number | null
+          change_qty?: number
           qty_before?: number | null
           qty_after?: number | null
+          invoice_id?: string | null
+          note?: string | null
           old_qty?: number | null
           new_qty?: number | null
           delta?: number | null
-          reason?: string | null
+          reason?: string
           actor_email?: string | null
           created_at?: string
         }
