@@ -211,6 +211,8 @@ export type Database = {
         {
           id: number
           product_id: number | null
+          qty_before: number | null
+          qty_after: number | null
           old_qty: number | null
           new_qty: number | null
           delta: number | null
@@ -221,6 +223,8 @@ export type Database = {
         {
           id?: number
           product_id?: number | null
+          qty_before?: number | null
+          qty_after?: number | null
           old_qty?: number | null
           new_qty?: number | null
           delta?: number | null

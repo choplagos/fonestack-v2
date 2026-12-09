@@ -6,8 +6,6 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { AlertCircle, ArrowLeft, Loader2, Plus, Search, Trash2 } from 'lucide-react'
 
 import { supabase } from '@/lib/supabase'
-import { adminOperationError } from '@/lib/adminRole'
-
 type ProductOption = {
   id: number
   name: string
@@ -212,45 +210,6 @@ export default function NewInvoicePage() {
     }
 
     setSaving(true)
-    if (items.length === 1) {
-      const item = items[0]
-      const product = item.product_id ? products.find((candidate) => candidate.id === item.product_id) : undefined
-      const status = initialPayment === total ? 'paid' : initialPayment > 0 ? 'deposit' : 'pending'
-      const productSnapshot = item.source === 'custom'
-        ? { name: item.name.trim(), brand: item.brand.trim(), image_url: null, spec: item.spec.trim() || null }
-        : {
-            name: product?.name ?? item.name,
-            brand: product?.brand ?? item.brand,
-            image_url: product?.image_url ?? null,
-            spec: product?.spec ?? (item.spec.trim() || null),
-          }
-      const { data, error } = await supabase.from('invoices').insert({
-        customer_name: customerName.trim(),
-        customer_phone: customerPhone.trim(),
-        customer_email: customerEmail.trim() || null,
-        product_id: item.source === 'custom' ? null : item.product_id,
-        product_snapshot: productSnapshot,
-        quantity: item.quantity,
-        unit_price: item.unit_price,
-        unit_cost: product?.cost_price == null ? null : Number(product.cost_price),
-        discount_amount: discount,
-        deposit_amount: initialPayment,
-        status,
-        payment_method: paymentMethod,
-        imei: item.imei.trim() || null,
-        notes: notes.trim() || null,
-        terms_snapshot: invoiceTerms || null,
-      }).select('id').single()
-      if (error) {
-        setErrorMessage(`Could not create invoice: ${adminOperationError(error, 'create invoices')}`)
-        setSaving(false)
-        return
-      }
-      router.replace(`/admin/invoices/${data.id}`)
-      router.refresh()
-      return
-    }
-
     const { data, error } = await supabase.rpc('create_multi_item_invoice', {
       p_customer_name: customerName.trim(),
       p_customer_phone: customerPhone.trim(),
@@ -271,7 +230,12 @@ export default function NewInvoicePage() {
       p_terms: invoiceTerms || null,
     })
     if (error) {
-      setErrorMessage(`Could not create multi-item invoice: ${adminOperationError(error, 'create invoices')}`)
+      const errorDetails = [
+        error.details && `Details: ${error.details}`,
+        error.hint && `Hint: ${error.hint}`,
+        error.code && `Code: ${error.code}`,
+      ].filter(Boolean).join(' ')
+      setErrorMessage(`Could not create invoice: ${error.message}${errorDetails ? ` (${errorDetails})` : ''}`)
       setSaving(false)
       return
     }

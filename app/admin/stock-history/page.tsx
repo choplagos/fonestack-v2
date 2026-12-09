@@ -9,6 +9,8 @@ import { supabase } from '@/lib/supabase'
 type Movement = {
   id: number
   product_id: number | null
+  qty_before: number | null
+  qty_after: number | null
   old_qty: number | null
   new_qty: number | null
   delta: number | null
@@ -20,7 +22,7 @@ type Product = { id: number; brand: string; name: string }
 type ExportRow = { date: string; product: string; change: number | string; old: number | string; next: number | string; reason: string; actor: string }
 
 const PAGE_SIZE = 25
-const REASONS = ['purchase', 'sale', 'manual_or_sale']
+const REASONS = ['sale', 'restock', 'adjustment', 'return', 'invoice']
 const COLUMNS: ExportColumn<ExportRow>[] = [
   { header: 'Date', key: 'date' },
   { header: 'Product', key: 'product' },
@@ -30,7 +32,7 @@ const COLUMNS: ExportColumn<ExportRow>[] = [
   { header: 'Reason', key: 'reason' },
   { header: 'Who', key: 'actor' },
 ]
-const REASON_LABELS: Record<string, string> = { purchase: 'Purchase received', sale: 'Invoice sale', manual_or_sale: 'Manual adjustment' }
+const REASON_LABELS: Record<string, string> = { sale: 'Invoice sale', restock: 'Purchase received', adjustment: 'Manual adjustment', return: 'Return', invoice: 'Invoice' }
 
 export default function StockHistoryPage() {
   const [movements, setMovements] = useState<Movement[]>([])
@@ -73,7 +75,7 @@ export default function StockHistoryPage() {
     async function load() {
       setLoading(true)
       setErrorMessage('')
-      let query = supabase.from('stock_movements').select('id,product_id,old_qty,new_qty,delta,reason,actor_email,created_at', { count: 'exact' })
+      let query = supabase.from('stock_movements').select('id,product_id,qty_before,qty_after,old_qty,new_qty,delta,reason,actor_email,created_at', { count: 'exact' })
       if (reason) query = query.eq('reason', reason)
       if (fromDate) query = query.gte('created_at', `${fromDate}T00:00:00`)
       if (toDate) query = query.lte('created_at', `${toDate}T23:59:59`)
@@ -125,7 +127,7 @@ export default function StockHistoryPage() {
       const allRows: Movement[] = []
       if (productIds === null || productIds.length > 0) {
         for (let offset = 0; ; offset += 1000) {
-          let query = supabase.from('stock_movements').select('id,product_id,old_qty,new_qty,delta,reason,actor_email,created_at')
+          let query = supabase.from('stock_movements').select('id,product_id,qty_before,qty_after,old_qty,new_qty,delta,reason,actor_email,created_at')
           if (reason) query = query.eq('reason', reason)
           if (fromDate) query = query.gte('created_at', `${fromDate}T00:00:00`)
           if (toDate) query = query.lte('created_at', `${toDate}T23:59:59`)
@@ -148,8 +150,8 @@ export default function StockHistoryPage() {
         date: new Date(movement.created_at).toLocaleString(),
         product: movement.product_id == null ? 'Deleted product' : names.get(movement.product_id) ?? `Product #${movement.product_id}`,
         change: movement.delta == null ? '' : movement.delta > 0 ? `+${movement.delta}` : movement.delta,
-        old: movement.old_qty ?? '',
-        next: movement.new_qty ?? '',
+        old: movement.qty_before ?? movement.old_qty ?? '',
+        next: movement.qty_after ?? movement.new_qty ?? '',
         reason: REASON_LABELS[movement.reason ?? ''] ?? movement.reason ?? 'Unknown',
         actor: movement.actor_email ?? '—',
       }))
@@ -172,7 +174,7 @@ export default function StockHistoryPage() {
           <label className="space-y-1 text-xs text-slate-400">From<input type="date" value={fromDate} onChange={(event) => { setFromDate(event.target.value); setPage(0) }} className="block w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-sm text-white" /></label>
           <label className="space-y-1 text-xs text-slate-400">To<input type="date" value={toDate} onChange={(event) => { setToDate(event.target.value); setPage(0) }} className="block w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-sm text-white" /></label>
         </div>
-        {loading ? <p role="status" className="py-8 text-center text-sm text-slate-400">Loading stock movements…</p> : movements.length === 0 ? <p className="py-8 text-center text-sm text-slate-400">No stock movements match these filters.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[750px] text-left text-sm"><thead className="text-xs uppercase tracking-wider text-slate-500"><tr><th className="px-4 py-3">Date</th><th className="px-4 py-3">Product</th><th className="px-4 py-3">Change</th><th className="px-4 py-3">Old → new</th><th className="px-4 py-3">Reason</th><th className="px-4 py-3">Who</th></tr></thead><tbody className="divide-y divide-white/5 text-slate-200">{movements.map((item) => <tr key={item.id}><td className="px-4 py-3">{new Date(item.created_at).toLocaleString()}</td><td className="px-4 py-3">{item.product_id == null ? 'Deleted product' : productNames.get(item.product_id) ?? `Product #${item.product_id}`}</td><td className={`px-4 py-3 font-semibold ${(item.delta ?? 0) >= 0 ? 'text-green-300' : 'text-red-300'}`}>{item.delta == null ? '—' : `${item.delta > 0 ? '+' : ''}${item.delta}`}</td><td className="px-4 py-3">{item.old_qty ?? '—'} → {item.new_qty ?? '—'}</td><td className="px-4 py-3">{REASON_LABELS[item.reason ?? ''] ?? item.reason ?? 'Unknown'}</td><td className="px-4 py-3">{item.actor_email ?? '—'}</td></tr>)}</tbody></table></div>}
+        {loading ? <p role="status" className="py-8 text-center text-sm text-slate-400">Loading stock movements…</p> : movements.length === 0 ? <p className="py-8 text-center text-sm text-slate-400">No stock movements match these filters.</p> : <div className="overflow-x-auto"><table className="w-full min-w-[750px] text-left text-sm"><thead className="text-xs uppercase tracking-wider text-slate-500"><tr><th className="px-4 py-3">Date</th><th className="px-4 py-3">Product</th><th className="px-4 py-3">Change</th><th className="px-4 py-3">Old → new</th><th className="px-4 py-3">Reason</th><th className="px-4 py-3">Who</th></tr></thead><tbody className="divide-y divide-white/5 text-slate-200">{movements.map((item) => <tr key={item.id}><td className="px-4 py-3">{new Date(item.created_at).toLocaleString()}</td><td className="px-4 py-3">{item.product_id == null ? 'Deleted product' : productNames.get(item.product_id) ?? `Product #${item.product_id}`}</td><td className={`px-4 py-3 font-semibold ${(item.delta ?? 0) >= 0 ? 'text-green-300' : 'text-red-300'}`}>{item.delta == null ? '—' : `${item.delta > 0 ? '+' : ''}${item.delta}`}</td><td className="px-4 py-3">{item.qty_before ?? item.old_qty ?? '—'} → {item.qty_after ?? item.new_qty ?? '—'}</td><td className="px-4 py-3">{REASON_LABELS[item.reason ?? ''] ?? item.reason ?? 'Unknown'}</td><td className="px-4 py-3">{item.actor_email ?? '—'}</td></tr>)}</tbody></table></div>}
         <div className="flex items-center justify-between border-t border-white/10 pt-3 text-xs text-slate-400"><span>{count} movement(s)</span><div className="flex gap-2"><button type="button" disabled={page === 0 || loading} onClick={() => setPage((value) => Math.max(0, value - 1))} className="rounded-lg border border-white/15 px-3 py-2 disabled:opacity-40">Previous</button><span className="px-2 py-2">Page {page + 1} of {Math.max(1, Math.ceil(count / PAGE_SIZE))}</span><button type="button" disabled={(page + 1) * PAGE_SIZE >= count || loading} onClick={() => setPage((value) => value + 1)} className="rounded-lg border border-white/15 px-3 py-2 disabled:opacity-40">Next</button></div></div>
       </section>
     </div>

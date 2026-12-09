@@ -34,6 +34,8 @@ export type InventoryProductFormData = {
 
 type StockMovement = {
   id: number
+  qty_before: number | null
+  qty_after: number | null
   old_qty: number | null
   new_qty: number | null
   delta: number | null
@@ -60,9 +62,11 @@ type InventoryProductFormProps = {
 }
 
 const REASONS: Record<string, string> = {
-  purchase: 'Purchase received',
+  restock: 'Purchase received',
   sale: 'Invoice sale',
-  manual_or_sale: 'Manual adjustment',
+  adjustment: 'Manual adjustment',
+  return: 'Return',
+  invoice: 'Invoice',
 }
 
 function formatNaira(value: number) {
@@ -138,7 +142,7 @@ export default function InventoryProductForm({
       setHistoryError('')
       const { data, error } = await supabase
         .from('stock_movements')
-        .select('id, old_qty, new_qty, delta, reason, actor_email, created_at')
+        .select('id, qty_before, qty_after, old_qty, new_qty, delta, reason, actor_email, created_at')
         .eq('product_id', form.id!)
         .order('created_at', { ascending: false })
         .limit(50)
@@ -289,7 +293,7 @@ export default function InventoryProductForm({
                   <article key={movement.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/20 p-3 text-sm">
                     <div>
                       <p className={`font-semibold ${Number(movement.delta ?? 0) >= 0 ? 'text-green-300' : 'text-red-300'}`}>
-                        {Number(movement.delta ?? 0) > 0 ? '+' : ''}{movement.delta ?? '—'} · {movement.old_qty ?? '—'} → {movement.new_qty ?? '—'}
+                        {Number(movement.delta ?? 0) > 0 ? '+' : ''}{movement.delta ?? '—'} · {movement.qty_before ?? movement.old_qty ?? '—'} → {movement.qty_after ?? movement.new_qty ?? '—'}
                       </p>
                       <p className="mt-1 text-xs text-slate-400">{REASONS[movement.reason ?? ''] ?? movement.reason ?? 'Unknown'} · {movement.actor_email || 'System'}</p>
                     </div>
