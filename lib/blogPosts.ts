@@ -380,4 +380,71 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'buy-phone-and-pay-in-installments-in-lagos',
+    title: 'Buy Phone and Pay in Installments in Lagos: A Practical Easy Buy Guide',
+    description:
+      'How Fonestack Easy Buy phone financing works in Lagos with CreditDirect, including down payments, approval terms and checks before buying.',
+    publishedAt: '2026-12-11',
+    relatedPages: [
+      { href: '/easy-buy-phone-financing-lagos', label: 'Easy Buy phone financing in Lagos' },
+      { href: '/bnpl', label: 'Fonestack BNPL phone options' },
+      { href: '/fairly-used-iphone-price-computer-village', label: 'Fairly used iPhone options in Computer Village' },
+      { href: '/contact', label: 'Contact Fonestack in Ikeja' },
+    ],
+    relatedPosts: [
+      { slug: 'how-to-check-used-iphone-before-buying-nigeria', title: 'How to inspect a used iPhone before buying' },
+      { slug: 'how-to-check-a-used-phone-before-buying-nigeria', title: 'Used-phone inspection checklist for Nigeria' },
+    ],
+    sections: [
+      {
+        heading: 'A dependable phone should not drain your whole budget',
+        paragraphs: [
+          `You may need a better camera for work, a more reliable battery for school or a newer phone for daily internet use. The problem is that waiting until you can pay everything at once may mean using a faulty handset longer than you should. Fonestack Easy Buy is designed for people who want to buy phone and pay in installments in Lagos, while keeping part of the cost manageable at the point of purchase.`,
+          `That option is not free money. A financing plan still has a down payment, a remaining balance and a repayment schedule. It may be helpful, but only when the phone is right for you and the monthly payments fit comfortably around rent, transport, data and other expenses. The goal is to leave with a device you can use without putting the rest of your finances under pressure.`,
+        ],
+      },
+      {
+        heading: 'How Fonestack Easy Buy works with CreditDirect',
+        paragraphs: [
+          `Fonestack offers Easy Buy phone financing Nigeria customers can enquire about through WhatsApp. Fonestack helps you choose a device and start the process, while CreditDirect reviews the application and approves the terms. Approval is not automatic, and the exact down payment, repayment period and finance cost can vary by customer and device.`,
+          `Start by choosing the phone you actually need and checking it on the counter or in the shop. Then prepare for an estimated down payment of roughly 40 to 50 percent of the phone price. The phone and the credit terms should be clear before you commit; do not assume a down payment or monthly figure until CreditDirect confirms it in writing.`,
+          `The basic process usually requires an active bank account, an active ATM card linked to that account, an active email address, and your BVN together with the phone number registered to the BVN. CreditDirect will carry out the eligibility review. Fonestack cannot promise approval or a particular repayment plan because those decisions and final terms belong to the financing partner.`,
+          `During the process, use only the official and secure instructions you receive for the application. A phone purchase or financing enquiry should never require you to publish your BVN, card PIN, account password or one-time verification code in a public chat or message. Keep sensitive information private and share it only through the proper approved channel.`,
+        ],
+      },
+      {
+        heading: 'A simple checklist before you sign',
+        paragraphs: [
+          `Write down the phone price, the down payment, the financed balance, the monthly amount and the complete repayment period. Then look at your normal monthly spending and choose a payment that leaves room for things that can change, not just the month when your income is highest. If the repayment is uncomfortable before you sign, it may become more difficult later.`,
+          `Ask for the total amount you will repay, including finance charges or other stated fees. The balance may look manageable one month at a time, but the full cost can be much higher than the price displayed at checkout. Compare the final repayment figure with the cash price and ask every question until you understand the difference.`,
+          `Check the phone itself before paying. Confirm the exact model, storage capacity and condition. Inspect the screen under good light, test touch response, buttons, cameras, Wi-Fi, Bluetooth, mobile network, speakers and charging. For an iPhone or another used device, review battery and service information where available. Battery health and storage are practical choices: a tired battery or too little storage may cost you more frustration soon after purchase.`,
+          `Confirm whether the phone is new or fairly used, which accessories are included, and whether any warranty or return terms apply. Ask whether a stated warranty covers parts, labour or both, and how to make a claim. Get the agreed phone, price and terms on the receipt or in the written sale record before leaving.`,
+        ],
+      },
+      {
+        heading: 'Common mistakes Lagos phone buyers make',
+        paragraphs: [
+          `One common mistake is rushing because someone says the price is for that moment only or a particular model is the last one available. A useful offer should survive a few minutes of proper checking. Avoid unverified deals, unusual payment directions or sellers who will not show the phone or explain the agreement clearly.`,
+          `Another mistake is looking at only the down payment. A buyer may have enough for the upfront amount but not enough for the full schedule. Work out the total repayment, leave a margin in your monthly budget and consider whether the phone is worth that commitment. If your finances are tight, a lower-cost model or a longer waiting period may be the more sensible decision.`,
+          `Buyers also lose money by skipping basic physical and software checks. Do not rely only on a clean-looking screen or a seller’s test. Open settings, confirm the model and storage, test your everyday functions and check that the phone is properly unlocked and ready for setup. For a used iPhone or Android phone, make sure no previous account remains on the device.`,
+          `Finally, do not confuse a quick check with a guarantee. A phone can pass basic tests and develop a fault later, and the limits of a return or warranty can vary. A careful inspection and clear written terms reduce uncertainty, but they do not remove every risk. Buying a phone is easier to judge when the seller answers practical questions clearly and lets you decide without pressure.`,
+        ],
+      },
+      {
+        heading: 'Choose the right phone, not just the easiest payment',
+        paragraphs: [
+          `If you are comparing a buy iPhone on installment in Nigeria option with a new or fairly used Android, separate the purchase price from the finance cost. A bigger screen or a familiar brand may not be the best value if the battery, storage or overall condition does not suit you. The right device should cover your real needs and remain workable after the excitement of the first few weeks.`,
+          `For someone shopping around Computer Village, a BNPL phone store in Lagos should also allow a physical inspection. Ask whether the exact phone available is the one being financed, confirm its condition and make sure the price in the shop matches the amount used in the application. If the stock or credit terms change, pause and get an updated figure before making another payment.`,
+        ],
+      },
+      {
+        heading: 'Check current stock or visit Fonestack',
+        paragraphs: [
+          `The final approval and exact financing terms depend on CreditDirect, and phone availability can change. Before travelling or paying, check what is in stock and confirm the latest Easy Buy process with Fonestack. You can message the shop on WhatsApp, ask for the options that fit your budget and request a clear breakdown of the cash price, down payment and estimated repayment.`,
+          `If you are in Lagos, it is worth stopping by the Fonestack shop in Ikeja for a hands-on look. Test the device, ask about its condition and terms, and take your time over the financing figures. A phone decision is easier when you can inspect the handset, understand the agreement and leave only when you are comfortable with both the device and the payments.`,
+        ],
+      },
+    ],
+  },
 ]
