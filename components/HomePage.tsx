@@ -62,7 +62,7 @@ export type StoreProduct = {
   brand: string
   price: number
   status: string
-  image_url: string
+  image_url: string | null
   spec: string
   stock_quantity: number
   category?: ProductCategory

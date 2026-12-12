@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
@@ -10,6 +9,7 @@ import { createSeoMetadata } from '@/lib/seoMetadata'
 import { makeWhatsAppUrl } from '@/lib/whatsapp'
 import { SITE_URL, WHATSAPP_NUMBER } from '@/lib/constants'
 import type { Database } from '@/lib/database.types'
+import ProductImage from '@/components/ProductImage'
 
 export const revalidate = 300
 
@@ -142,20 +142,14 @@ export default async function ProductPage({
 
         <div className="grid gap-10 lg:grid-cols-2">
           <div className="relative min-h-[360px] overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6">
-            {product.image_url ? (
-              <Image
-                src={product.image_url}
-                alt={altText}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain"
-                priority
-              />
-            ) : (
-              <div role="img" aria-label={`${altText} placeholder`} className="flex h-full min-h-[320px] items-center justify-center text-7xl">
-                {category === 'phones' ? '📱' : category === 'laptops' ? '💻' : '🎧'}
-              </div>
-            )}
+            <ProductImage
+              src={product.image_url}
+              alt={altText}
+              className="absolute inset-0"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              imageClassName="object-contain"
+              priority
+            />
           </div>
 
           <div>

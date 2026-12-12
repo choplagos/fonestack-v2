@@ -1,12 +1,12 @@
 'use client'
 import React from 'react'
-import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Bookmark, MessageCircle, Scale } from 'lucide-react'
 import Script from 'next/script'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/constants'
 import { getProductSlug } from '@/lib/productSlug'
+import ProductImage from './ProductImage'
 
 interface Product {
   id: number;
@@ -14,7 +14,7 @@ interface Product {
   brand: string;
   price: number;
   status: string;
-  image_url: string;
+  image_url: string | null;
   spec: string;
   stock_quantity: number;
   category?: 'phones' | 'laptops' | 'audio';
@@ -127,27 +127,15 @@ export default function ProductCard({
               </span>
             </div>
           )}
-          {product.image_url ? (
-            <Link href={`/phones/${getProductSlug(product)}`} aria-label={`View ${product.brand} ${product.name} details`} className="absolute inset-0">
-              <Image
-                src={product.image_url} 
-                fill
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
-                alt={`${product.brand} ${product.name} ${categoryLabel} at Fonestack, Computer Village, Ikeja, Lagos`}
-                className="p-4 object-contain group-hover:scale-110 transition-transform duration-500"
-                loading="lazy"
-                itemProp="image"
-              />
-            </Link>
-          ) : (
-            <div
-              className="text-6xl"
-              role="img"
-              aria-label={`${product.brand} ${product.name} ${categoryLabel} at Fonestack, Computer Village, Ikeja, Lagos`}
-            >
-            {category === 'audio' ? '🎧' : category === 'laptops' ? '💻' : '📱'}
-            </div>
-          )}
+          <Link href={`/phones/${getProductSlug(product)}`} aria-label={`View ${product.brand} ${product.name} details`} className="absolute inset-0">
+            <ProductImage
+              src={product.image_url}
+              alt={`${product.brand} ${product.name} ${categoryLabel} at Fonestack, Computer Village, Ikeja, Lagos`}
+              className="relative h-full w-full"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
+              imageClassName="p-4 object-contain group-hover:scale-110 transition-transform duration-500"
+            />
+          </Link>
         </div>
 
         {/* Info Area */}

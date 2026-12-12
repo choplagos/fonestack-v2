@@ -11,10 +11,15 @@ const nextConfig = {
   // Image optimization
   images: {
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
+      { protocol: 'https', hostname: 'store.storeimages.cdn-apple.com' },
+      { protocol: 'https', hostname: 'www.apple.com' },
+      { protocol: 'https', hostname: 'images.macrumors.com' },
+      { protocol: 'https', hostname: 'images.samsung.com' },
+      { protocol: 'https', hostname: 'img.samsung.com' },
+      { protocol: 'https', hostname: 'storage.googleapis.com' },
+      { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
+      { protocol: 'https', hostname: 'i.dell.com' },
+      { protocol: 'https', hostname: '**.supabase.co' },
     ],
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000, // 1 year

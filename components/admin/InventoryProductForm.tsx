@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { AlertCircle, Camera, ImagePlus, Loader2, Sparkles, Trash2, Upload } from 'lucide-react'
 
 import { supabase } from '@/lib/supabase'
+import ProductImage from '@/components/ProductImage'
 
 export type InventoryProductFormData = {
   id?: number
@@ -354,10 +355,15 @@ export default function InventoryProductForm({
                 </label>
               </div>
             </div>
-            {form.image_url && (
+            {form.image_url.trim() && (
               <div className="flex flex-wrap items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={form.image_url} alt={`${form.brand} ${form.name}`} className="h-20 w-20 rounded-lg border border-white/10 object-cover" />
+                <ProductImage
+                  src={form.image_url}
+                  alt={`${form.brand} ${form.name}`}
+                  className="relative h-20 w-20 overflow-hidden rounded-lg border border-white/10"
+                  imageClassName="object-cover"
+                  sizes="80px"
+                />
                 <button type="button" disabled={uploading} onClick={() => document.querySelector<HTMLInputElement>('[data-product-image-picker]')?.click()} className="rounded-lg border border-white/15 px-3 py-2 text-xs text-white disabled:opacity-50">Replace</button>
                 <button type="button" disabled={uploading} onClick={() => void removeImage()} className="inline-flex items-center gap-1 rounded-lg border border-red-500/20 px-3 py-2 text-xs text-red-300 disabled:opacity-50">
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" /> Remove

@@ -1,6 +1,7 @@
 'use client'
 
 import { Pencil, Trash2 } from 'lucide-react'
+import ProductImage from '@/components/ProductImage'
 
 export type InventoryProductRow = {
   id: number
@@ -81,10 +82,13 @@ export default function InventoryProductTable({
                 </td>
                 <td className="px-3 py-4">
                   <div className="flex items-center gap-3">
-                    {product.image_url ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={product.image_url} alt="" className="h-12 w-12 rounded-lg border border-white/10 object-cover" />
-                    ) : <div className="h-12 w-12 rounded-lg border border-white/10 bg-black/20" aria-hidden="true" />}
+                    <ProductImage
+                      src={product.image_url}
+                      alt={`${product.brand} ${product.name}`}
+                      className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-black/20"
+                      imageClassName="object-cover"
+                      sizes="48px"
+                    />
                     <div className="min-w-0">
                       <div className="font-semibold text-white">{product.brand} {product.name}</div>
                       <div className="mt-1 max-w-xs truncate text-xs text-slate-500">
