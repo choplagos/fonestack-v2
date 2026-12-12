@@ -35,6 +35,7 @@ export default function ProductImage({
         sizes={sizes}
         className={imageClassName}
         priority={priority}
+        unoptimized
         onError={() => {
           if (!usePlaceholder) setFailedUrl(imageUrl)
         }}
